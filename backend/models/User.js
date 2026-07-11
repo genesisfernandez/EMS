@@ -4,7 +4,9 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  role: { type: String, enum: ["admin", "employee"], required: true },
+  birthdate: { type: Date, required: true },
+  age: { type: Number, required: false },
+  role: { type: String, enum: ["admin", "employee", "client"], required: true },
   profileImage: { type: String },
 
   visible: { type: Boolean, default: true }, // 👈 soft delete flag

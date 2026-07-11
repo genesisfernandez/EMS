@@ -1,6 +1,9 @@
 import axios from "axios";
 
-const API = "http://localhost:5000/api/employees";
+// Vite automatically swaps this out depending on if you are running 'dev' or 'build'
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+const API = `${BASE_URL}/api/employees`;
 
 const authHeaders = (token) => ({ Authorization: `Bearer ${token}` });
 const getToken    = ()      => localStorage.getItem("token");
